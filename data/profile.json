@@ -64,5 +64,64 @@
       "label": "GitHub repositories",
       "url": "https://github.com/KumarNarendra0619"
     }
+  ],
+  "awards": [
+    {
+      "year": "2026",
+      "title": "Global Open Mapping Guru",
+      "issuer": "Open Mapping community recognition"
+    },
+    {
+      "year": "2026",
+      "title": "National Geospatial Emerging Faculty Fellow Award — Technical & Outreach",
+      "issuer": "FOSSEE and RuDRA Lab, IIT Bombay · 1 December 2026"
+    },
+    {
+      "year": "2025",
+      "title": "UN SDG Analytics in R Scholarship",
+      "issuer": "Training scholarship"
+    },
+    {
+      "year": "2024",
+      "title": "Open Mapping Guru",
+      "issuer": "OM Hub APAC and Humanitarian OpenStreetMap Team"
+    },
+    {
+      "year": "2023",
+      "title": "AGS Geography Teacher Fellow",
+      "issuer": "American Geographical Society"
+    },
+    {
+      "year": "2014",
+      "title": "UGC-NET / Junior Research Fellowship / Senior Research Fellowship",
+      "issuer": "University Grants Commission"
+    },
+    {
+      "year": "2010",
+      "title": "Gold Medal",
+      "issuer": "CSN PG College"
+    }
+  ],
+  "professionalRoles": [
+    {
+      "period": "2026",
+      "title": "UCOST Google Earth Engine Programme Coordinator",
+      "organization": "Hemvati Nandan Bahuguna Garhwal University"
+    },
+    {
+      "period": "2026",
+      "title": "Nodal Officer, Himalayan Studies",
+      "organization": "Hemvati Nandan Bahuguna Garhwal University"
+    },
+    {
+      "period": "2025",
+      "title": "Treasurer, IIG HNBGU",
+      "organization": "Indian Institute of Geomorphologists · HNBGU unit"
+    },
+    {
+      "period": "2023–2025",
+      "title": "ICSSR Post-Doctoral Fellow",
+      "organization": "Indian Council of Social Science Research"
+    }
   ]
 }
