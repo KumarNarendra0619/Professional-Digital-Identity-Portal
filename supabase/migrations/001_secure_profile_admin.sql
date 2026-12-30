@@ -36,6 +36,14 @@ $function$;
 revoke all on function public.is_portal_admin() from public;
 grant execute on function public.is_portal_admin() to authenticated;
 
+-- Make policy creation repeatable after a partially completed migration.
+drop policy if exists "admin can read own membership" on public.admin_users;
+drop policy if exists "public can read published profile" on public.profile_versions;
+drop policy if exists "admins can read all profile versions" on public.profile_versions;
+drop policy if exists "admins can create drafts" on public.profile_versions;
+drop policy if exists "admins can update drafts only" on public.profile_versions;
+drop policy if exists "admins can read audit history" on public.profile_audit_log;
+
 create policy "admin can read own membership" on public.admin_users for select to authenticated
 using (user_id = (select auth.uid()));
 create policy "public can read published profile" on public.profile_versions for select to anon, authenticated
