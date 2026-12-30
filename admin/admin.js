@@ -40,7 +40,7 @@
     $('load-local').addEventListener('click',loadLocalProfile);
     $('new-draft').addEventListener('click',()=>{selectedVersion=null;draftState.textContent='NEW DRAFT';publishButton.disabled=true;validationResult.textContent='Save to create a new private draft.'});
     saveButton.addEventListener('click',saveDraft);publishButton.addEventListener('click',publishDraft);
-    validateButton.addEventListener('click',()=>{try{const value=collectForm();pretty(value);validationResult.textContent='Profile fields and JSON lists are valid.'}catch(error){validationResult.textContent=error.message}});
+    validateButton.addEventListener('click',()=>{try{const value=collectForm();pretty(value);validationResult.textContent='Profile fields and JSON lists are valid.'}catch(error){validationResult.textContent=error.message}});\n    $('apply-json').addEventListener('click',()=>{try{const value=parseEditor();fillForm(value);validationResult.textContent='JSON applied to the profile form. Save draft to store it.'}catch(error){validationResult.textContent=error.message}});
     const session=await client.auth.getSession();if(session.error){authMessage.textContent=session.error.message;return}if(session.data.session)await startSession(session.data.session.user);
     client.auth.onAuthStateChange(event=>{if(event==='SIGNED_OUT'){user=null;selectedVersion=null;showAuth()}});
   }
