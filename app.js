@@ -1,0 +1,14 @@
+async function loadProfile(){let profile;try{const response=await fetch('data/profile.json');if(!response.ok)throw new Error('Profile data unavailable');profile=await response.json()}catch(error){console.warn(error);return}
+const set=(id,value)=>{const el=document.getElementById(id);if(el&&value)el.textContent=value};
+set('hero-summary',profile.summary);set('hero-role',profile.role);set('hero-institution',profile.institution);set('about-text',profile.about);
+const cv=document.getElementById('cv-link');if(profile.cvUrl){cv.href=profile.cvUrl}else{cv.hidden=true}
+const research=document.getElementById('research-grid');research.innerHTML=(profile.researchAreas||[]).map((item,i)=>`<article class="research-card"><span class="card-number">0${i+1} / FOCUS</span><h3>${escapeHTML(item.title)}</h3><p>${escapeHTML(item.description)}</p></article>`).join('');
+const pubs=document.getElementById('publication-list');pubs.innerHTML=(profile.publications||[]).map(item=>`<article class="publication-item"><span>${escapeHTML(item.year||'—')}</span><p>${escapeHTML(item.title)}</p></article>`).join('');
+const projects=document.getElementById('project-grid');projects.innerHTML=(profile.projects||[]).map(item=>`<article class="project-card"><small>${escapeHTML(item.type||'RESEARCH INITIATIVE')}</small><h3>${escapeHTML(item.title)}</h3><p>${escapeHTML(item.description)}</p></article>`).join('');
+const links=document.getElementById('contact-links');if(profile.links){links.innerHTML=profile.links.map(item=>`<a href="${safeURL(item.url)}" target="_blank" rel="noopener noreferrer">${escapeHTML(item.label)} ↗</a>`).join('')}
+document.title=profile.name+' | '+profile.shortTitle;document.getElementById('person-schema').textContent=JSON.stringify({"@context":"https://schema.org","@type":"Person","name":profile.name,"jobTitle":profile.role,"affiliation":{"@type":"CollegeOrUniversity","name":profile.institution},"url":location.href,"sameAs":(profile.links||[]).map(x=>x.url)});
+}
+function escapeHTML(value){return String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]))}
+function safeURL(value){try{const url=new URL(value,location.href);return ['https:','mailto:'].includes(url.protocol)?url.href:'#'}catch{return '#'}}
+const toggle=document.querySelector('.menu-toggle');const nav=document.querySelector('.main-nav');toggle.addEventListener('click',()=>{const open=nav.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open));toggle.setAttribute('aria-label',open?'Close navigation':'Open navigation')});nav.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{nav.classList.remove('open');toggle.setAttribute('aria-expanded','false')}));
+document.getElementById('year').textContent=new Date().getFullYear();loadProfile();
