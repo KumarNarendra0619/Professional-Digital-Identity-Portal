@@ -1,6 +1,6 @@
 # Secure Admin & Profile Management Architecture
 
-**Status:** Architecture proposal; no authentication or database integration is active yet.  
+**Status:** Supabase admin implementation committed; external project configuration and end-to-end verification are pending.  
 **Hosting constraint:** The public portal may remain on GitHub Pages. GitHub Pages must never be treated as an authentication or data-write backend.
 
 ## 1. Recommended backend
