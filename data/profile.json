@@ -260,5 +260,45 @@
     "Statistics Without Borders (ASA) — 2024",
     "International Association for Promoting Geoethics (IAPG) — Life Member, 2017",
     "National Association of Geographers, India (NAGI) — Life Member, 2016"
+  ],
+  "geospatialPortfolio": [
+    {
+      "category": "OPEN MAPPING · EDUCATION",
+      "title": "NativeMappers@HNBGU",
+      "description": "A student-led open mapping initiative supporting OpenStreetMap, field mapping and community geospatial capacity-building at HNBGU.",
+      "technologies": [
+        "OpenStreetMap",
+        "QGIS",
+        "Field mapping",
+        "Open data"
+      ],
+      "status": "Community initiative",
+      "url": "https://github.com/KumarNarendra0619/nativemappers-academy"
+    },
+    {
+      "category": "ELECTORAL GEOSPATIAL RESEARCH",
+      "title": "PollPixel",
+      "description": "Research-led framework for gridded electorate estimation, spatial representation equity, delimitation assessment and precision polling infrastructure mapping.",
+      "technologies": [
+        "GIS",
+        "Spatial statistics",
+        "Population grids",
+        "India"
+      ],
+      "status": "Research / development",
+      "url": "https://github.com/KumarNarendra0619/PollPixel"
+    },
+    {
+      "category": "GEOSPATIAL DATA PLATFORM",
+      "title": "RIVERPOP India",
+      "description": "A geospatial research platform focused on river systems and population-related spatial analysis in India.",
+      "technologies": [
+        "Geospatial web",
+        "GIS",
+        "Population geography"
+      ],
+      "status": "Pilot development",
+      "url": "https://github.com/KumarNarendra0619/riverpop-india"
+    }
   ]
 }
