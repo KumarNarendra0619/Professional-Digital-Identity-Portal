@@ -1,22 +1,30 @@
 # Professional Digital Identity Portal
 
-A responsive, profile-driven academic identity and geospatial portfolio website. The current MVP is a static site intended for GitHub Pages.
+A responsive, profile-driven academic identity and geospatial portfolio website for Dr. Narendra Kumar. The public frontend is hosted on GitHub Pages; Supabase provides the optional database-backed profile publishing and administrator workflow.
 
-## MVP status
+## Release status
 
-Implemented in the repository:
-- Responsive academic profile with mobile navigation
-- About, research themes, publications, projects and geospatial portfolio sections
-- Profile-driven content loaded from `data/profile.json`
+**Implementation baseline:** public website, profile data, GitHub Pages deployment workflow, Supabase admin interface and SQL migration are present in the repository.
+
+**Production verification:** pending owner-side checks of the live website, Supabase project configuration, authentication, Row Level Security and publish workflow. A successful GitHub Pages deployment verifies hosting only; it does not certify Supabase security or end-to-end functionality.
+
+## Implemented features
+
+- Responsive public academic profile and geospatial portfolio
+- Profile-driven research, publications, projects, awards, professional roles and qualifications
+- Public CV PDF link and external profile links
 - Search/social metadata and Schema.org Person structured data
-- CV link (hidden until a verified URL is configured)
-- Professional external links and favicon
-- Semantic landmarks, skip navigation and reduced-motion support
-- GitHub Actions workflow for GitHub Pages deployment
+- Accessible navigation, skip link and reduced-motion support
+- QR code, profile-link copy and downloadable vCard features
+- Supabase Auth sign-in interface at `/admin/`
+- Versioned profile drafts, publish workflow and audit history
+- PostgreSQL migration with RLS policies and an administrator-only publish function
+- Public profile read from the published Supabase version, with local JSON fallback
+- GitHub Actions deployment and repository validation workflows
 
 ## Run locally
 
-No build step or package installation is required. From the repository root:
+No build step is required. From the repository root:
 
 ```bash
 python -m http.server 8000
@@ -26,48 +34,54 @@ Open `http://localhost:8000`.
 
 ## Edit profile content
 
-Edit `data/profile.json`. The supported fields are documented in [docs/PROFILE-CONTENT.md](docs/PROFILE-CONTENT.md).
+Edit `data/profile.json`. Supported fields and content-quality rules are documented in [docs/PROFILE-CONTENT.md](docs/PROFILE-CONTENT.md). Keep all awards, appointments, publications and project statuses factual. Distinguish accepted, published, ongoing and proposed work. Do not publish private contact details or credentials.
 
-Important:
-- Add only verified publication records, awards, appointments and project statuses.
-- Set `cvUrl` to a public, current CV PDF URL. The CV link remains hidden while this value is empty.
-- Contact email is not currently exposed by the site. Avoid publishing private phone numbers or personal contact details in public JSON.
-- Keep the profile factual; distinguish completed, ongoing and proposed projects.
+## Supabase setup and admin workflow
+
+GitHub Pages is static hosting. It does not authenticate users or enforce authorization. Supabase Auth and PostgreSQL RLS are the security boundary for the admin workflow.
+
+1. Create or select the Supabase project.
+2. Apply [supabase/migrations/001_secure_profile_admin.sql](supabase/migrations/001_secure_profile_admin.sql) in the Supabase SQL Editor.
+3. Enable email authentication and disable public sign-ups.
+4. Create the owner account in Supabase Authentication.
+5. Manually bootstrap the approved administrator using [supabase/README.md](supabase/README.md).
+6. Configure the public project URL and publishable/anon key in `supabase-config.js`. Never put a service-role key or database password in frontend files.
+7. Open `/admin/`, sign in, load `data/profile.json`, validate it, save a draft and publish it.
+8. Complete [docs/RELEASE-CHECKLIST.md](docs/RELEASE-CHECKLIST.md).
+
+The Supabase URL and publishable/anon key are browser-visible by design. Correct RLS—not secrecy of the public key—must protect data. Do not consider the admin feature production-ready until anonymous, authenticated non-admin and approved-admin tests pass against the actual Supabase project.
 
 ## Deploy to GitHub Pages
 
-1. Push changes to the `main` branch.
-2. Open **Settings → Pages** in the repository.
-3. Set **Build and deployment → Source** to **GitHub Actions**.
-4. The workflow at `.github/workflows/pages.yml` deploys the repository root on pushes to `main`.
+1. Push changes to `main`.
+2. In repository **Settings → Pages**, set **Build and deployment → Source** to **GitHub Actions**.
+3. The workflow in `.github/workflows/pages.yml` deploys the site.
+4. Check the GitHub Actions run and open the deployed site.
 
 Expected URL: https://kumarnarendra0619.github.io/Professional-Digital-Identity-Portal/
 
-A successful GitHub Actions run and the Pages settings are required before considering the site publicly deployed.
+A successful deployment confirms that GitHub Pages received the site artifact. It does not confirm Supabase configuration or application-level security.
 
 ## Privacy and security boundary
 
-This MVP is static. It does **not** provide:
-- private admin authentication or a secure content-management dashboard
-- protected contact storage or form submissions
-- server-side Google Sheets synchronisation
-- durable QR scan analytics
-- GPS or approximate-location scan tracking
+No visitor GPS/location tracking, QR scan analytics, protected contact storage, public registration or Google Sheets synchronisation is included in this release. Do not add such collection without explicit purpose, consent, minimisation, retention and access controls.
 
-A static GitHub Pages site cannot securely hold API secrets or provide trusted server-side authorization. Any future scan-location feature must be explicit opt-in, HTTPS-only, purpose-limited, retention-controlled and backed by a privacy-reviewed service. Never silently collect precise location. Do not put API keys or private credentials in this repository.
-
-See [docs/PRIVACY-AND-ROADMAP.md](docs/PRIVACY-AND-ROADMAP.md) before implementing those features.
+See [docs/PRIVACY-AND-ROADMAP.md](docs/PRIVACY-AND-ROADMAP.md) and [docs/ADMIN-ARCHITECTURE.md](docs/ADMIN-ARCHITECTURE.md).
 
 ## Project structure
 
 ```text
 .
-├── .github/workflows/pages.yml
-├── assets/favicon.svg
+├── .github/workflows/
+│   ├── pages.yml
+│   └── validate.yml
+├── admin/
+├── assets/
 ├── data/profile.json
 ├── docs/
-│   ├── PROFILE-CONTENT.md
-│   └── PRIVACY-AND-ROADMAP.md
+├── scripts/validate-profile.mjs
+├── supabase/migrations/
+├── supabase-config.js
 ├── index.html
 ├── app.js
 ├── styles.css
@@ -77,8 +91,3 @@ See [docs/PRIVACY-AND-ROADMAP.md](docs/PRIVACY-AND-ROADMAP.md) before implementi
 ## License
 
 See [LICENSE](LICENSE).
-
-
-## Secure admin roadmap
-
-Phase 6 implementation: Supabase Auth + PostgreSQL + Row Level Security. Admin interface: /admin/. Apply the migration and follow [supabase/README.md](supabase/README.md) to configure the project and bootstrap the first administrator. See [docs/ADMIN-ARCHITECTURE.md](docs/ADMIN-ARCHITECTURE.md). The static GitHub Pages site does not provide authentication; authorization is enforced by Supabase RLS.
