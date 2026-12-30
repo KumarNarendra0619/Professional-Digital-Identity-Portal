@@ -123,5 +123,45 @@
       "title": "ICSSR Post-Doctoral Fellow",
       "organization": "Indian Council of Social Science Research"
     }
+  ],
+  "qualifications": [
+    {
+      "period": "Doctoral degree",
+      "title": "Ph.D. in Geography",
+      "institution": "Research on population dynamics and family planning in Hardoi District",
+      "detail": "Thesis: An Appraisal of Population Dynamics and Family Planning of Hardoi District."
+    },
+    {
+      "period": "2014",
+      "title": "UGC-NET, JRF and SRF",
+      "institution": "University Grants Commission",
+      "detail": "National eligibility and research fellowship qualifications."
+    },
+    {
+      "period": "2010",
+      "title": "Postgraduate Gold Medal",
+      "institution": "CSN PG College",
+      "detail": "Academic distinction; degree title and year subject to CV confirmation."
+    }
+  ],
+  "fundedProjects": [
+    {
+      "period": "2024–2026",
+      "title": "Integrating Rural Communities through Water Accessibility: Empirical Study of Pauri Garhwal under JJM",
+      "funder": "Indian Council of Social Science Research (ICSSR)",
+      "detail": "File 21/2024-25/JJM/SC/RP/ICSSR · 1,208 surveyed households across 8 blocks and 25 Gram Panchayats. Final report submitted February 2026."
+    },
+    {
+      "period": "2026",
+      "title": "Reviving Traditional Water Knowledge for Rural Water Security: A Community-Based Study of Naula and Dhara Systems in Pauri Garhwal",
+      "funder": "ICSSR Young Scholars in Public Policy Scheme (YSPS)",
+      "detail": "File 143/YSPS-2026-466/RURAL-SCD · sanctioned consumables grant ₹2,50,000."
+    },
+    {
+      "period": "2023–2025",
+      "title": "Shift in Agricultural Land Use and Population Mobility in the Garhwal Himalayas",
+      "funder": "ICSSR Post-Doctoral Fellowship",
+      "detail": "Post-doctoral research fellowship project."
+    }
   ]
 }
