@@ -33,3 +33,8 @@ The site is a public, static profile. Its browser code and JSON content are visi
 5. **Optional geospatial layer:** opt-in approximate/GPS collection and aggregated 3D visualisation only after privacy review.
 
 Do not describe deferred items as implemented until code, deployment and end-to-end tests demonstrate them.
+
+
+## Secure admin architecture (Phase 6)
+
+The proposed secure admin design is documented in [ADMIN-ARCHITECTURE.md](ADMIN-ARCHITECTURE.md). Supabase Auth + PostgreSQL + RLS is the recommended backend, pending explicit provider confirmation. No login UI, credentials, or database integration is active yet. GitHub Pages remains the static public frontend only.
