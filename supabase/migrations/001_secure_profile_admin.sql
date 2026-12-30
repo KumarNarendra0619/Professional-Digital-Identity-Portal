@@ -44,8 +44,9 @@ create policy "admins can read all profile versions" on public.profile_versions 
 using ((select public.is_portal_admin()));
 create policy "admins can create drafts" on public.profile_versions for insert to authenticated
 with check ((select public.is_portal_admin()) and status = 'draft' and created_by = (select auth.uid()));
-create policy "admins can update profile versions" on public.profile_versions for update to authenticated
-using ((select public.is_portal_admin())) with check ((select public.is_portal_admin()));
+create policy "admins can update drafts only" on public.profile_versions for update to authenticated
+using ((select public.is_portal_admin()) and status = 'draft')
+with check ((select public.is_portal_admin()) and status = 'draft');
 create policy "admins can read audit history" on public.profile_audit_log for select to authenticated
 using ((select public.is_portal_admin()));
 
@@ -61,12 +62,14 @@ begin
   if tg_op = 'INSERT' then
     new.created_by := coalesce(new.created_by, auth.uid());
     new.created_at := now();
+    new.published_at := case when new.status = 'published' then now() else null end;
+  else
+    if new.status = 'published' and old.status is distinct from 'published' then
+      new.published_at := now();
+    end if;
   end if;
   new.updated_by := auth.uid();
   new.updated_at := now();
-  if new.status = 'published' and (tg_op = 'INSERT' or old.status is distinct from 'published') then
-    new.published_at := now();
-  end if;
   return new;
 end;
 $function$;
