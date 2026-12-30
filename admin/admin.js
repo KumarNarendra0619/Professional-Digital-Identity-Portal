@@ -36,11 +36,13 @@
     if(!config.url||!config.anonKey||!window.supabase){authMessage.textContent='Supabase is not configured. Set the project URL and publishable/anon key in supabase-config.js.';loginForm.querySelector('button').disabled=true;return}
     client=window.supabase.createClient(config.url,config.anonKey,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
     loginForm.addEventListener('submit',async event=>{event.preventDefault();authMessage.textContent='Signing in…';const result=await client.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});if(result.error){authMessage.textContent=result.error.message;return}await startSession(result.data.user)});
+    $('github-login').addEventListener('click',async()=>{authMessage.textContent='Redirecting to GitHub…';const result=await client.auth.signInWithOAuth({provider:'github',options:{redirectTo:window.location.origin+window.location.pathname}});if(result.error)authMessage.textContent=result.error.message});
     $('sign-out').addEventListener('click',async()=>{await client.auth.signOut();user=null;selectedVersion=null;showAuth();authMessage.textContent='Signed out.'});
     $('load-local').addEventListener('click',loadLocalProfile);
     $('new-draft').addEventListener('click',()=>{selectedVersion=null;draftState.textContent='NEW DRAFT';publishButton.disabled=true;validationResult.textContent='Save to create a new private draft.'});
     saveButton.addEventListener('click',saveDraft);publishButton.addEventListener('click',publishDraft);
-    validateButton.addEventListener('click',()=>{try{const value=collectForm();pretty(value);validationResult.textContent='Profile fields and JSON lists are valid.'}catch(error){validationResult.textContent=error.message}});\n    $('apply-json').addEventListener('click',()=>{try{const value=parseEditor();fillForm(value);validationResult.textContent='JSON applied to the profile form. Save draft to store it.'}catch(error){validationResult.textContent=error.message}});
+    validateButton.addEventListener('click',()=>{try{const value=collectForm();pretty(value);validationResult.textContent='Profile fields and JSON lists are valid.'}catch(error){validationResult.textContent=error.message}});
+    $('apply-json').addEventListener('click',()=>{try{const value=parseEditor();fillForm(value);validationResult.textContent='JSON applied to the profile form. Save draft to store it.'}catch(error){validationResult.textContent=error.message}});
     const session=await client.auth.getSession();if(session.error){authMessage.textContent=session.error.message;return}if(session.data.session)await startSession(session.data.session.user);
     client.auth.onAuthStateChange(event=>{if(event==='SIGNED_OUT'){user=null;selectedVersion=null;showAuth()}});
   }
