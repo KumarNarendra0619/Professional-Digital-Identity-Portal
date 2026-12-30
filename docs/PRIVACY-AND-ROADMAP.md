@@ -38,3 +38,8 @@ Do not describe deferred items as implemented until code, deployment and end-to-
 ## Secure admin architecture (Phase 6)
 
 The proposed secure admin design is documented in [ADMIN-ARCHITECTURE.md](ADMIN-ARCHITECTURE.md). Supabase Auth + PostgreSQL + RLS is the recommended backend, pending explicit provider confirmation. No login UI, credentials, or database integration is active yet. GitHub Pages remains the static public frontend only.
+
+
+## Phase 6 implementation
+
+The repository now includes a Supabase-backed admin interface at /admin/, an RLS migration, versioned drafts, atomic publishing and an audit log. It is not operational until a Supabase project is configured, the migration is applied, and the first administrator is manually bootstrapped. The public profile falls back to data/profile.json until a published database version is available.
