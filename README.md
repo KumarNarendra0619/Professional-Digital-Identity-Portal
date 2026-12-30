@@ -1,43 +1,62 @@
 # Professional Digital Identity Portal
 
-A lightweight, responsive, profile-driven academic identity and geospatial portfolio website. Built as a static site for GitHub Pages.
+A responsive, profile-driven academic identity and geospatial portfolio website. The current MVP is a static site intended for GitHub Pages.
 
-## MVP features
+## MVP status
 
-- Responsive landing page and mobile navigation
-- About, research areas, selected outputs, projects and geospatial portfolio
-- Editable content in `data/profile.json`
-- Search/social metadata and Person structured data
-- CV link, external professional links and favicon
-- Accessible skip link, semantic sections and reduced-motion support
-- GitHub Actions workflow for Pages deployment
+Implemented in the repository:
+- Responsive academic profile with mobile navigation
+- About, research themes, publications, projects and geospatial portfolio sections
+- Profile-driven content loaded from `data/profile.json`
+- Search/social metadata and Schema.org Person structured data
+- CV link (hidden until a verified URL is configured)
+- Professional external links and favicon
+- Semantic landmarks, skip navigation and reduced-motion support
+- GitHub Actions workflow for GitHub Pages deployment
 
 ## Run locally
 
-No build step or package installation is required. Serve the repository root with any static HTTP server, for example:
+No build step or package installation is required. From the repository root:
 
 ```bash
 python -m http.server 8000
 ```
 
-Then open `http://localhost:8000`.
+Open `http://localhost:8000`.
 
-## Update profile content
+## Edit profile content
 
-Edit `data/profile.json`. Keep publication metadata accurate and replace the sample/summary entries with verified bibliographic records. Set `cvUrl` to a public PDF or institutional CV URL. The current value is a temporary institutional link, not a CV PDF.
+Edit `data/profile.json`. The supported fields are documented in [docs/PROFILE-CONTENT.md](docs/PROFILE-CONTENT.md).
 
-## Deploy
+Important:
+- Add only verified publication records, awards, appointments and project statuses.
+- Set `cvUrl` to a public, current CV PDF URL. The CV link remains hidden while this value is empty.
+- Contact email is not currently exposed by the site. Avoid publishing private phone numbers or personal contact details in public JSON.
+- Keep the profile factual; distinguish completed, ongoing and proposed projects.
 
-1. Push changes to `main`.
-2. In GitHub, open **Settings → Pages**.
+## Deploy to GitHub Pages
+
+1. Push changes to the `main` branch.
+2. Open **Settings → Pages** in the repository.
 3. Set **Build and deployment → Source** to **GitHub Actions**.
-4. The workflow at `.github/workflows/pages.yml` deploys the static site on each push to `main`.
+4. The workflow at `.github/workflows/pages.yml` deploys the repository root on pushes to `main`.
 
-Expected project URL: https://kumarnarendra0619.github.io/Professional-Digital-Identity-Portal/
+Expected URL: https://kumarnarendra0619.github.io/Professional-Digital-Identity-Portal/
 
-## Scope and limitations
+A successful GitHub Actions run and the Pages settings are required before considering the site publicly deployed.
 
-This is a static MVP. It does not implement private admin authentication, protected contact storage, server-side Google Sheets synchronisation, durable QR scan analytics or GPS tracking. Browser geolocation must be explicit, opt-in and served from HTTPS; durable collection requires a privacy-reviewed backend. Do not publish personal phone numbers or private email addresses in the public profile JSON.
+## Privacy and security boundary
+
+This MVP is static. It does **not** provide:
+- private admin authentication or a secure content-management dashboard
+- protected contact storage or form submissions
+- server-side Google Sheets synchronisation
+- durable QR scan analytics
+- GPS or approximate-location scan tracking
+
+A static GitHub Pages site cannot securely hold API secrets or provide trusted server-side authorization. Any future scan-location feature must be explicit opt-in, HTTPS-only, purpose-limited, retention-controlled and backed by a privacy-reviewed service. Never silently collect precise location. Do not put API keys or private credentials in this repository.
+
+See [docs/PRIVACY-AND-ROADMAP.md](docs/PRIVACY-AND-ROADMAP.md) before implementing those features.
 
 ## Project structure
 
@@ -46,6 +65,9 @@ This is a static MVP. It does not implement private admin authentication, protec
 ├── .github/workflows/pages.yml
 ├── assets/favicon.svg
 ├── data/profile.json
+├── docs/
+│   ├── PROFILE-CONTENT.md
+│   └── PRIVACY-AND-ROADMAP.md
 ├── index.html
 ├── app.js
 ├── styles.css
