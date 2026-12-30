@@ -120,17 +120,13 @@ create policy "admins can read audit history"
 on public.profile_audit_log for select to authenticated
 using ((select public.is_portal_admin()));
 
-create policy "admins can write audit history"
-on public.profile_audit_log for insert to authenticated
-with check ((select public.is_portal_admin()));
-
 grant select on public.profile_documents to anon, authenticated;
 grant insert, update on public.profile_documents to authenticated;
 grant select on public.admin_users to authenticated;
-grant select, insert on public.profile_audit_log to authenticated;
+grant select on public.profile_audit_log to authenticated;
 ```
 
-The schema above is a starting policy boundary, not a substitute for a security review. The integration phase must add server-side audit triggers (so clients cannot forge audit entries), validate the JSON document shape, test all RLS cases using anonymous, non-admin and admin accounts, and ensure the admin membership table cannot be modified by browser clients. Do not add an admin membership insert/update policy.
+The schema above is a starting policy boundary, not a substitute for a security review. It deliberately grants no client-side INSERT permission on the audit table. The integration phase must add a database trigger (or trusted server-side function) that writes audit entries when a profile is changed, validate the JSON document shape, test all RLS cases using anonymous, non-admin and admin accounts, and ensure the admin membership table cannot be modified by browser clients. Do not add an admin membership insert/update policy.
 
 ## 5. Secret and deployment rules
 
