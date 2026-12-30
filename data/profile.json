@@ -32,7 +32,56 @@
       "description": "Agricultural transitions, land-use dynamics and population mobility in mountain regions."
     }
   ],
-  "publications": [],
+  "publications": [
+    {
+      "year": "2022",
+      "type": "Journal article",
+      "title": "Growth rate and dynamics of crime against Women: A study of Ghaziabad District.",
+      "url": "https://doi.org/10.5281/zenodo.11215197"
+    },
+    {
+      "year": "2021",
+      "type": "Journal article",
+      "title": "Push-Pull Factors and Socio-Economic Condition of Reverse Migrants During 1st Wave of Covid-19: A Grass Root Survey in Garhwal Himalaya.",
+      "url": "https://doi.org/10.5281/zenodo.7698236"
+    },
+    {
+      "year": "2021",
+      "type": "Journal article · Hindi",
+      "title": "साक्षरता दर में लैंगिक असमानता एवं लिंगानुपात के अन्तर्सम्बन्धों का क्षेत्रीय विश्लेषण: जनपद कानपुर नगर के विशेष सन्दर्भ में।",
+      "url": "https://doi.org/10.5281/zenodo.11215180"
+    },
+    {
+      "year": "2021",
+      "type": "Journal article · Hindi",
+      "title": "जनसंख्या के भौगोलिक वितरण में समरेखा जनसंख्या विभव मानचित्रण पद्धति का अनुप्रयोग।",
+      "url": "https://doi.org/10.5281/zenodo.11215167"
+    },
+    {
+      "year": "2020",
+      "type": "Journal article",
+      "title": "A Micro Regional Analysis of Correlation Among Literacy Rate and Working Participation Rate in Rural-Urban Landscape of Hardoi District (Uttar Pradesh).",
+      "url": "https://doi.org/10.5281/zenodo.10277368"
+    },
+    {
+      "year": "2017",
+      "type": "Journal article",
+      "title": "Spatio-Temporal Trend of Gender Disparity in Literacy Rate Using Cartographical Tool with special Reference of Hardoi District (U.P.).",
+      "url": "https://doi.org/10.5281/zenodo.11215077"
+    },
+    {
+      "year": "2016",
+      "type": "Journal article",
+      "title": "Nature and Pattern of Population Growth in Hardoi Nagar Palika (District Hardoi): A Demographical Study.",
+      "url": "https://doi.org/10.5281/zenodo.11215560"
+    },
+    {
+      "year": "2023",
+      "type": "Book",
+      "title": "Population Dynamics and Family Planning: A Pragmatic Practise of Upper Gangetic Plain (India). LAP Lambert Academic Publishing.",
+      "url": "https://www.morebooks.shop/shop-ui/shop/product/978-620-4-73336-4"
+    }
+  ],
   "projects": [
     {
       "type": "ICSSR · RESEARCH PROJECT",
@@ -92,14 +141,24 @@
       "issuer": "American Geographical Society"
     },
     {
+      "year": "2016–2019",
+      "title": "Senior Research Fellowship (SRF)",
+      "issuer": "University Grants Commission"
+    },
+    {
+      "year": "2014–2016",
+      "title": "Junior Research Fellowship (JRF)",
+      "issuer": "University Grants Commission"
+    },
+    {
       "year": "2014",
-      "title": "UGC-NET / Junior Research Fellowship / Senior Research Fellowship",
+      "title": "UGC-NET",
       "issuer": "University Grants Commission"
     },
     {
       "year": "2010",
-      "title": "Gold Medal",
-      "issuer": "CSN PG College"
+      "title": "Gold Medal / Merit Holder, M.A. Geography (2009–10)",
+      "issuer": "Cane Societies Nehru (PG) College, Hardoi"
     }
   ],
   "professionalRoles": [
@@ -126,22 +185,28 @@
   ],
   "qualifications": [
     {
-      "period": "Doctoral degree",
-      "title": "Ph.D. in Geography",
-      "institution": "Research on population dynamics and family planning in Hardoi District",
-      "detail": "Thesis: An Appraisal of Population Dynamics and Family Planning of Hardoi District."
+      "period": "2014–2021",
+      "title": "Doctor of Philosophy (Ph.D.), Geography",
+      "institution": "Hemvati Nandan Bahuguna Garhwal University, Srinagar, Uttarakhand",
+      "detail": "Thesis: An Appraisal of Population Dynamics and Family Welfare Programme in Hardoi District (Uttar Pradesh)."
     },
     {
-      "period": "2014",
-      "title": "UGC-NET, JRF and SRF",
-      "institution": "University Grants Commission",
-      "detail": "National eligibility and research fellowship qualifications."
+      "period": "2011–2012",
+      "title": "Bachelor of Education (B.Ed.)",
+      "institution": "Chhatrapati Shahu Ji Maharaj University, Kanpur",
+      "detail": "Hindi and Social Science."
     },
     {
-      "period": "2010",
-      "title": "Postgraduate Gold Medal",
-      "institution": "CSN PG College",
-      "detail": "Academic distinction; degree title and year subject to CV confirmation."
+      "period": "2008–2010",
+      "title": "Master of Arts (M.A.), Geography",
+      "institution": "Chhatrapati Shahu Ji Maharaj University, Kanpur",
+      "detail": ""
+    },
+    {
+      "period": "2005–2008",
+      "title": "Bachelor of Arts (B.A.)",
+      "institution": "Chhatrapati Shahu Ji Maharaj University, Kanpur",
+      "detail": "Geography and Education."
     }
   ],
   "fundedProjects": [
@@ -159,9 +224,41 @@
     },
     {
       "period": "2023–2025",
-      "title": "Shift in Agricultural Land Use and Population Mobility in the Garhwal Himalayas",
+      "title": "Shift in Agricultural Land Use and Population Mobility in the Agrarian Society of Himalayan Region: A Case Study of Pauri & Tehri Garhwal Districts of Uttarakhand",
       "funder": "ICSSR Post-Doctoral Fellowship",
-      "detail": "Post-doctoral research fellowship project."
+      "detail": "ICSSR Postdoctoral research fellowship · 2023–2025."
     }
+  ],
+  "experience": [
+    {
+      "period": "Current · confirm latest appointment date",
+      "title": "Assistant Professor of Geography",
+      "organization": "Hemvati Nandan Bahuguna Garhwal University, Srinagar, Uttarakhand"
+    },
+    {
+      "period": "September 2022–December 2023",
+      "title": "Assistant Professor of Geography (Contractual)",
+      "organization": "Rajkiya Mahavidyalaya, Lotna Purwa, Unnao · Constituent College, CSJMU"
+    },
+    {
+      "period": "February 2022–August 2022",
+      "title": "Assistant Professor of Geography (Temporary)",
+      "organization": "Dr. Hari Shankar Mishra Mahavidyalaya, Malihamau, Hardoi"
+    },
+    {
+      "period": "April 2021–December 2021",
+      "title": "Research Assistant",
+      "organization": "Department of History, HNBGU"
+    }
+  ],
+  "memberships": [
+    "International Union for the Scientific Study of Population (IUSSP) — 2024",
+    "Research Data Alliance (RDA) — 2024",
+    "American Geographical Society (AGS) — 2024",
+    "OpenStreetMap Foundation (OSMF) — 2024",
+    "Migration Research Hub / IMISCOE — 2024",
+    "Statistics Without Borders (ASA) — 2024",
+    "International Association for Promoting Geoethics (IAPG) — Life Member, 2017",
+    "National Association of Geographers, India (NAGI) — Life Member, 2016"
   ]
 }
