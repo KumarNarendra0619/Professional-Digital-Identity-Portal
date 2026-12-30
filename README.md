@@ -77,3 +77,8 @@ See [docs/PRIVACY-AND-ROADMAP.md](docs/PRIVACY-AND-ROADMAP.md) before implementi
 ## License
 
 See [LICENSE](LICENSE).
+
+
+## Secure admin roadmap
+
+Phase 6 architecture proposal: [docs/ADMIN-ARCHITECTURE.md](docs/ADMIN-ARCHITECTURE.md). The recommended backend is Supabase Auth + PostgreSQL + Row Level Security; provider confirmation is required before implementing authentication and database integration. The static GitHub Pages site does not provide secure admin functionality.
