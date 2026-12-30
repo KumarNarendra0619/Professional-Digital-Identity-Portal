@@ -1,0 +1,32 @@
+{
+  "name": "Dr. Narendra Kumar",
+  "shortTitle": "Academic & Geospatial Researcher",
+  "role": "Assistant Professor · Department of Geography",
+  "institution": "Hemvati Nandan Bahuguna Garhwal University, Uttarakhand",
+  "summary": "Geographer, researcher and educator working at the intersection of population, environment, water security and geospatial technologies.",
+  "about": "My academic work examines population dynamics, environmental change, rural development and access to essential services, with a strong regional focus on the Indian Himalayan environment. I combine field research, spatial analysis, open geospatial technologies and community-based approaches to develop evidence for policy and practice.",
+  "cvUrl": "https://hnbgu.ac.in/",
+  "researchAreas": [
+    {"title":"Population & migration","description":"Population dynamics, mobility, demographic transitions and spatial inequalities."},
+    {"title":"Water & rural development","description":"Rural water security, household accessibility, traditional water systems and public programmes."},
+    {"title":"GIS, remote sensing & open mapping","description":"Geospatial modelling, participatory mapping, spatial data infrastructure and open-source workflows."},
+    {"title":"Himalayan environment","description":"Climate-sensitive development, mountain livelihoods, hazards and environmental change."},
+    {"title":"Health & spatial accessibility","description":"Geospatial approaches to health risk, service accessibility and population vulnerability."},
+    {"title":"Agriculture & land-use change","description":"Agricultural transitions, land-use dynamics and population mobility in mountain regions."}
+  ],
+  "publications": [
+    {"year":"2026","title":"Research outputs and edited-volume contributions — see the academic CV for verified bibliographic details."},
+    {"year":"2025","title":"Research on agricultural land use, population mobility and Himalayan regional development."},
+    {"year":"2024","title":"Research on population dynamics, rural services and geospatial applications."}
+  ],
+  "projects": [
+    {"type":"ICSSR · RESEARCH PROJECT","title":"Rural water accessibility under Jal Jeevan Mission","description":"Empirical assessment of household water accessibility and rural service delivery in Pauri Garhwal."},
+    {"type":"ICSSR · YOUNG SCHOLAR PROJECT","title":"Traditional water knowledge and rural water security","description":"Community-based study of Naula and Dhara systems and their role in local water security."},
+    {"type":"RESEARCH · HIMALAYAN REGION","title":"Agricultural land use and population mobility","description":"Examining shifts in agricultural land use and population mobility in the Garhwal Himalayas."},
+    {"type":"OPEN GEOSPATIAL INITIATIVE","title":"NativeMappers@HNBGU","description":"Supporting student learning and community mapping through OpenStreetMap and open geospatial tools."}
+  ],
+  "links": [
+    {"label":"Institutional website","url":"https://hnbgu.ac.in/"},
+    {"label":"GitHub repositories","url":"https://github.com/KumarNarendra0619"}
+  ]
+}
