@@ -43,90 +43,11 @@ The existing `data/profile.json` remains the public-site fallback until the Supa
 
 Admin privileges must be granted manually by a trusted project owner through the Supabase dashboard or SQL editor. There must be no public sign-up-to-admin path, client-side role escalation, shared password, or hardcoded credential.
 
-## 4. Initial database schema (Supabase SQL)
+## 4. Implemented database migration
 
-Run this only in the intended Supabase project's SQL editor after creating the project. Review the project and backup policy before applying it.
+The executable migration is [supabase/migrations/001_secure_profile_admin.sql](../supabase/migrations/001_secure_profile_admin.sql). It creates versioned profile documents, a single-published-version constraint, administrator membership, RLS policies, metadata/audit triggers and an atomic publish RPC. The browser receives no write permission for the audit log and no write permission for the administrator membership table. Apply the migration in the target Supabase project before using the admin interface. See [supabase/README.md](../supabase/README.md) for project setup and first-admin bootstrap.
 
-```sql
-create extension if not exists pgcrypto;
-
-create table if not exists public.admin_users (
-  user_id uuid primary key references auth.users(id) on delete cascade,
-  created_at timestamptz not null default now()
-);
-
-create table if not exists public.profile_documents (
-  id uuid primary key default gen_random_uuid(),
-  document_key text not null unique default 'primary',
-  content jsonb not null,
-  is_published boolean not null default false,
-  updated_by uuid references auth.users(id),
-  updated_at timestamptz not null default now(),
-  constraint profile_documents_primary_key check (document_key = 'primary')
-);
-
-create table if not exists public.profile_audit_log (
-  id bigint generated always as identity primary key,
-  actor_id uuid references auth.users(id),
-  action text not null check (action in ('insert', 'update', 'publish', 'unpublish')),
-  document_key text not null,
-  occurred_at timestamptz not null default now(),
-  summary text not null default ''
-);
-
-alter table public.admin_users enable row level security;
-alter table public.profile_documents enable row level security;
-alter table public.profile_audit_log enable row level security;
-
-create or replace function public.is_portal_admin()
-returns boolean
-language sql
-stable
-security definer
-set search_path = ''
-as $$
-  select exists (
-    select 1
-    from public.admin_users a
-    where a.user_id = (select auth.uid())
-  );
-$$;
-
-revoke all on function public.is_portal_admin() from public;
-grant execute on function public.is_portal_admin() to authenticated;
-
-create policy "admins can read their own admin membership"
-on public.admin_users for select to authenticated
-using (user_id = (select auth.uid()));
-
-create policy "public can read published profile"
-on public.profile_documents for select to anon, authenticated
-using (is_published = true);
-
-create policy "admins can read all profile versions"
-on public.profile_documents for select to authenticated
-using ((select public.is_portal_admin()));
-
-create policy "admins can create profile document"
-on public.profile_documents for insert to authenticated
-with check ((select public.is_portal_admin()));
-
-create policy "admins can update profile document"
-on public.profile_documents for update to authenticated
-using ((select public.is_portal_admin()))
-with check ((select public.is_portal_admin()));
-
-create policy "admins can read audit history"
-on public.profile_audit_log for select to authenticated
-using ((select public.is_portal_admin()));
-
-grant select on public.profile_documents to anon, authenticated;
-grant insert, update on public.profile_documents to authenticated;
-grant select on public.admin_users to authenticated;
-grant select on public.profile_audit_log to authenticated;
-```
-
-The schema above is a starting policy boundary, not a substitute for a security review. It deliberately grants no client-side INSERT permission on the audit table. The integration phase must add a database trigger (or trusted server-side function) that writes audit entries when a profile is changed, validate the JSON document shape, test all RLS cases using anonymous, non-admin and admin accounts, and ensure the admin membership table cannot be modified by browser clients. Do not add an admin membership insert/update policy.
+The migration is a starting implementation, not a claim of a completed external security audit. Test anonymous, authenticated non-admin and approved-admin access against the actual Supabase project before production use.
 
 ## 5. Secret and deployment rules
 
@@ -159,6 +80,6 @@ No GPS scan tracking, Google Sheets sync, public registration, or privileged ser
 - A failed publish does not silently overwrite the currently published profile.
 - The owner can recover account access without sharing credentials.
 
-## 8. Decision required before implementation
+## 8. Implementation status
 
-**Confirm Supabase or choose Firebase.** Supabase is the recommended default for this project. Once confirmed, implement the matching admin UI, environment configuration, database migration, RLS tests and deployment instructions. Until then, the public MVP remains unchanged and no fake login is added.
+Supabase Auth + PostgreSQL + RLS has been selected. The repository now includes an admin sign-in/editor interface, versioned draft/publish workflow, SQL migration, public-profile Supabase read with JSON fallback, and setup instructions. Live authentication and database behavior remain pending configuration and tests in the owner's Supabase project.
