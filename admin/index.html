@@ -4,11 +4,30 @@
 <body><main class="admin-shell">
 <header class="admin-header"><a href="../" class="brand"><span class="brand-mark">NK</span><span><strong>Professional Identity</strong><small>SECURE CONTENT ADMIN</small></span></a><a class="back-link" href="../">View public portal ↗</a></header>
 <section class="panel auth-panel" id="auth-panel"><p class="eyebrow">RESTRICTED ACCESS</p><h1>Admin sign in</h1><p class="muted">Use the account created for you in the Supabase dashboard. Public registration is disabled.</p><form id="login-form"><label for="email">Email address</label><input id="email" type="email" autocomplete="username" required><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required><button class="primary" type="submit">Sign in</button></form><p class="notice" id="auth-message" role="status" aria-live="polite"></p></section>
-<section class="workspace" id="workspace" hidden><div class="workspace-heading"><div><p class="eyebrow">PROFILE MANAGEMENT</p><h1>Content workspace</h1><p class="muted" id="session-label"></p></div><button class="secondary" id="sign-out" type="button">Sign out</button></div>
+<section class="workspace" id="workspace" hidden><div class="workspace-heading"><div><p class="eyebrow">PROFILE MANAGEMENT</p><h1>Profile editor</h1><p class="muted" id="session-label"></p></div><button class="secondary" id="sign-out" type="button">Sign out</button></div>
 <div class="status-strip" id="workspace-message" role="status" aria-live="polite">Loading your profile workspace…</div>
-<div class="toolbar"><button class="secondary" id="load-local" type="button">Load current JSON profile</button><button class="secondary" id="new-draft" type="button">New draft from current editor</button><button class="primary" id="save-draft" type="button">Save draft</button><button class="publish" id="publish-draft" type="button" disabled>Publish selected draft</button></div>
-<div class="editor-layout"><section class="panel editor-panel"><div class="editor-title"><div><h2>Profile JSON</h2><p class="muted">Edit the complete profile document. Invalid JSON cannot be saved.</p></div><span class="pill" id="draft-state">No draft selected</span></div><label for="profile-json">JSON document</label><textarea id="profile-json" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Profile JSON editor"></textarea><div class="editor-actions"><button class="secondary" id="validate-json" type="button">Validate JSON</button><span id="validation-result" role="status"></span></div></section>
-<aside class="side-column"><section class="panel"><h2>Versions</h2><p class="muted">Select a draft to edit. Publishing replaces the currently published version atomically.</p><ul id="version-list" class="version-list"><li>Loading…</li></ul></section><section class="panel"><h2>Audit history</h2><ul id="audit-list" class="audit-list"><li>Loading…</li></ul></section></aside></div>
+<div class="toolbar"><button class="secondary" id="load-local" type="button">Load current website profile</button><button class="secondary" id="new-draft" type="button">Start new draft</button><button class="primary" id="save-draft" type="button">Save draft</button><button class="publish" id="publish-draft" type="button" disabled>Publish selected draft</button></div>
+<div class="editor-layout"><section class="panel editor-panel">
+<div class="editor-title"><div><h2>Edit profile information</h2><p class="muted">Update the fields below. Your changes remain private until published.</p></div><span class="pill" id="draft-state">No draft selected</span></div>
+<form id="profile-form" class="profile-form">
+<div class="form-grid">
+<div><label for="field-name">Full name</label><input id="field-name" required></div>
+<div><label for="field-shortTitle">Professional headline</label><input id="field-shortTitle"></div>
+<div><label for="field-role">Designation / role</label><input id="field-role" required></div>
+<div><label for="field-institution">Institution</label><input id="field-institution" required></div>
+<div class="full"><label for="field-summary">Profile summary</label><textarea id="field-summary" rows="3"></textarea></div>
+<div class="full"><label for="field-about">About / biography</label><textarea id="field-about" rows="6"></textarea></div>
+<div class="full"><label for="field-cvUrl">Academic CV URL</label><input id="field-cvUrl" type="url" placeholder="https://"></div>
+</div>
+<div class="list-editors">
+<div><label for="field-researchAreas">Research areas (JSON list)</label><textarea id="field-researchAreas" rows="8" spellcheck="false"></textarea><small>Each item: title and description.</small></div>
+<div><label for="field-publications">Publications (JSON list)</label><textarea id="field-publications" rows="8" spellcheck="false"></textarea><small>Each item: year, type, title and url.</small></div>
+<div><label for="field-awards">Awards (JSON list)</label><textarea id="field-awards" rows="8" spellcheck="false"></textarea><small>Each item: year, title and issuer.</small></div>
+</div>
+</form>
+<details class="advanced-editor"><summary>Advanced editor (complete profile JSON)</summary><label for="profile-json">JSON document</label><textarea id="profile-json" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Profile JSON editor"></textarea><div class="editor-actions"><button class="secondary" id="validate-json" type="button">Validate JSON</button><span id="validation-result" role="status"></span></div></details>
+</section>
+<aside class="side-column"><section class="panel"><h2>Saved versions</h2><p class="muted">Select a draft to continue editing. Publishing replaces the currently published version.</p><ul id="version-list" class="version-list"><li>Loading…</li></ul></section><section class="panel"><h2>Audit history</h2><ul id="audit-list" class="audit-list"><li>Loading…</li></ul></section></aside></div>
 <p class="footnote">Changes are private until published. Database Row Level Security is the authorization boundary; hiding controls in this page is not security.</p></section>
 <footer>Professional Digital Identity Portal · Admin interface</footer></main>
 <script src="../supabase-config.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="admin.js"></script></body></html>
