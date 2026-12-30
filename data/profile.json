@@ -3,9 +3,9 @@
   "shortTitle": "Academic & Geospatial Researcher",
   "role": "Assistant Professor · Department of Geography",
   "institution": "Hemvati Nandan Bahuguna Garhwal University, Uttarakhand",
-  "summary": "Geographer, researcher and educator working at the intersection of population, environment, water security and geospatial technologies.",
-  "about": "My academic work examines population dynamics, environmental change, rural development and access to essential services, with a strong regional focus on the Indian Himalayan environment. I combine field research, spatial analysis, open geospatial technologies and community-based approaches to develop evidence for policy and practice.",
-  "cvUrl": "",
+  "summary": "Geographer, researcher and educator examining population dynamics, migration, rural water security, climate-sensitive development and geospatial technologies, with a regional focus on the Indian Himalayan region.",
+  "about": "I am an Assistant Professor of Geography at Hemvati Nandan Bahuguna Garhwal University. My research connects population dynamics, migration, agricultural and environmental change, rural water security and access to essential services in the Indian Himalayan region. I combine field-based empirical research, GIS and remote sensing, spatial statistics, open geospatial technologies and community knowledge to develop evidence for policy, planning and public-interest applications.",
+  "cvUrl": "https://hnbgu.ac.in/sites/default/files/2024-05/Narendra-Kumar-CV2024.pdf",
   "researchAreas": [
     {
       "title": "Population & migration",
@@ -33,6 +33,12 @@
     }
   ],
   "publications": [
+    {
+      "year": "2026",
+      "type": "Accepted scholarly outputs",
+      "title": "One Springer edited book and two Springer book chapters accepted for publication. Full bibliographic details will be added when publisher metadata is available.",
+      "url": ""
+    },
     {
       "year": "2022",
       "type": "Journal article",
@@ -106,7 +112,11 @@
   ],
   "links": [
     {
-      "label": "Institutional website",
+      "label": "Academic CV (PDF)",
+      "url": "https://hnbgu.ac.in/sites/default/files/2024-05/Narendra-Kumar-CV2024.pdf"
+    },
+    {
+      "label": "HNBGU institutional profile",
       "url": "https://hnbgu.ac.in/"
     },
     {
@@ -163,6 +173,26 @@
   ],
   "professionalRoles": [
     {
+      "period": "2026–Present",
+      "title": "Faculty Adviser, NativeMappers@HNBGU",
+      "organization": "HNBGU student open-mapping and geospatial learning initiative"
+    },
+    {
+      "period": "2026",
+      "title": "Collaborator, Global Burden of Disease (GBD) Study",
+      "organization": "Institute for Health Metrics and Evaluation (IHME), University of Washington"
+    },
+    {
+      "period": "2026",
+      "title": "Member, ICA SDG Commission / Committee",
+      "organization": "International Cartographic Association"
+    },
+    {
+      "period": "2026",
+      "title": "Member, IUG Geography Study Group / Panel",
+      "organization": "International Union of Geographical Sciences"
+    },
+    {
       "period": "2026",
       "title": "UCOST Google Earth Engine Programme Coordinator",
       "organization": "Hemvati Nandan Bahuguna Garhwal University"
@@ -188,7 +218,7 @@
       "period": "2014–2021",
       "title": "Doctor of Philosophy (Ph.D.), Geography",
       "institution": "Hemvati Nandan Bahuguna Garhwal University, Srinagar, Uttarakhand",
-      "detail": "Thesis: An Appraisal of Population Dynamics and Family Welfare Programme in Hardoi District (Uttar Pradesh)."
+      "detail": "Thesis: An Appraisal of Population Dynamics and Family Planning of Hardoi District."
     },
     {
       "period": "2011–2012",
@@ -231,7 +261,7 @@
   ],
   "experience": [
     {
-      "period": "Current · confirm latest appointment date",
+      "period": "Current",
       "title": "Assistant Professor of Geography",
       "organization": "Hemvati Nandan Bahuguna Garhwal University, Srinagar, Uttarakhand"
     },
