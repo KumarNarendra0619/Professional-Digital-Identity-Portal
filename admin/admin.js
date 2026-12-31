@@ -50,7 +50,7 @@
       const email=$('email').value.trim();
       if(!email){authMessage.textContent='Enter your account email address first.';return}
       authMessage.textContent='Sending password recovery email…';
-      const result=await client.auth.resetPasswordForEmail(email,{redirectTo:window.location.origin+window.location.pathname});
+      const result=await client.auth.resetPasswordForEmail(email,{redirectTo:window.location.origin+window.location.pathname+'?flow=recovery'});
       authMessage.textContent=result.error?result.error.message:'If this email belongs to an account, a password reset link has been sent. Check your inbox and spam folder.';
     });
     $('recovery-form').addEventListener('submit',async event=>{
@@ -76,7 +76,7 @@
       const tokenHash=query.get('token_hash');
       const accessToken=hash.get('access_token');
       const refreshToken=hash.get('refresh_token');
-      const isRecovery=query.get('type')==='recovery'||hash.get('type')==='recovery';
+      const isRecovery=query.get('flow')==='recovery'||query.get('type')==='recovery'||hash.get('type')==='recovery';
       let result=null;
       if(code){
         result=await client.auth.exchangeCodeForSession(code);
@@ -90,7 +90,7 @@
         return;
       }
       const sessionResult=await client.auth.getSession();
-      if(sessionResult.data.session&&isRecovery||sessionResult.data.session&&code||sessionResult.data.session&&tokenHash){
+      if(sessionResult.data.session&&isRecovery){
         showRecovery();
         recoveryMessage.textContent='Recovery link verified. Choose a new password to continue.';
         return;
