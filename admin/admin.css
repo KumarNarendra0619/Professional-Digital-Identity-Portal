@@ -7,3 +7,48 @@
 
 /* Dedicated password recovery experience */
 .recovery-screen[hidden]{display:none}.recovery-screen{position:relative;isolation:isolate;min-height:68vh;display:grid;place-items:center;overflow:hidden;border-radius:28px;padding:42px 18px;background:radial-gradient(ellipse at 15% 15%,#254c68 0,transparent 42%),radial-gradient(ellipse at 85% 85%,#1d5b50 0,transparent 38%),linear-gradient(135deg,#091525,#122b3b 55%,#102c2b);color:#f7fafc}.recovery-glow{position:absolute;width:360px;height:360px;border:1px solid #b9e9d322;border-radius:50%;box-shadow:0 0 0 42px #b9e9d30a,0 0 0 84px #b9e9d307;pointer-events:none}.recovery-card{position:relative;width:min(100%,480px);padding:clamp(26px,5vw,44px);border:1px solid #ffffff26;border-radius:24px;background:#ffffff12;backdrop-filter:blur(18px);box-shadow:0 28px 90px #0005}.recovery-icon{width:48px;height:48px;display:grid;place-items:center;border-radius:15px;background:#c9ef78;color:#142b27;font-size:25px;box-shadow:0 8px 26px #c9ef7838}.recovery-kicker{margin:24px 0 8px;color:#c9ef78;font-size:10px;font-weight:800;letter-spacing:.2em}.recovery-card h1{margin:0;font-size:clamp(28px,5vw,39px);line-height:1.1;letter-spacing:-.035em}.recovery-intro{margin:14px 0 26px;color:#d2dce5;font-size:14px;line-height:1.7}.recovery-card form{display:grid;gap:9px}.recovery-card label{margin-top:8px;color:#f4f7f9;font-size:12px;font-weight:700}.recovery-card input{height:49px;width:100%;padding:0 14px;border:1px solid #ffffff38;border-radius:10px;background:#06132180;color:#fff;font:inherit}.recovery-card input::placeholder{color:#aab8c5}.recovery-card input:focus{outline:2px solid #c9ef78;outline-offset:2px}.password-hint{margin:2px 0 8px;color:#b8c6d1;font-size:11px}.recovery-submit{display:flex;justify-content:center;align-items:center;gap:12px;min-height:49px;border:0;border-radius:10px;background:#c9ef78;color:#142b27;font:inherit;font-weight:800;cursor:pointer;transition:transform .2s,filter .2s}.recovery-submit:hover{transform:translateY(-2px);filter:brightness(1.04)}.recovery-submit:disabled{opacity:.6;cursor:wait}.recovery-message{min-height:22px;margin:14px 0 0;color:#d9f99d;font-size:13px}.recovery-back{display:inline-block;margin-top:10px;color:#d4e0e9;font-size:12px;text-decoration:none}.recovery-back:hover{color:#c9ef78}.recovery-foot{position:relative;margin:22px 0 0;color:#b5c6d2;font-size:9px;letter-spacing:.18em;text-align:center}@media(max-width:520px){.recovery-screen{min-height:70vh;padding:20px 10px;border-radius:18px}.recovery-card{padding:26px 20px;border-radius:18px}}
+
+
+/* Light, refined authentication and password experience */
+:root{color-scheme:light}
+.auth-panel{position:relative;overflow:hidden;margin:6vh auto;padding:clamp(26px,4vw,38px);border:1px solid #e5eaf0;border-radius:24px;background:linear-gradient(145deg,#fff 0%,#f8fbff 58%,#f3faf7 100%);box-shadow:0 24px 70px #24445b12}
+.auth-panel:before{content:"";position:absolute;inset:0 0 auto;height:5px;background:linear-gradient(90deg,#6d8df5,#76c8b0,#c6d98b)}
+.auth-panel .eyebrow{color:#6176a5;letter-spacing:.18em}
+.auth-panel h1{color:#172b45;letter-spacing:-.04em}
+.auth-panel .muted{line-height:1.7}
+.auth-panel form{gap:9px;margin-top:25px}
+.auth-panel label{margin-top:7px;color:#34465e;font-size:12px;font-weight:750}
+.auth-panel input{height:50px;padding:0 15px;border:1px solid #d9e2ec;border-radius:12px;background:#fff;color:#172436;box-shadow:inset 0 1px 2px #1e293b08;transition:border-color .2s,box-shadow .2s}
+.auth-panel input::placeholder{color:#9aa8b8}
+.auth-panel input:focus{border-color:#829be8;outline:0;box-shadow:0 0 0 4px #829be822}
+.auth-panel .primary{min-height:49px;margin-top:10px;border-radius:12px;background:linear-gradient(110deg,#263f70,#365e87);box-shadow:0 8px 18px #2c4b7824;transition:transform .2s,box-shadow .2s}
+.auth-panel .primary:hover{transform:translateY(-1px);box-shadow:0 12px 24px #2c4b7830}
+.auth-panel>p:has(#forgot-password){margin:13px 0 4px;text-align:right}
+.text-button{border:0;background:transparent;padding:5px 0;color:#4969ad;font:inherit;font-size:12px;font-weight:750;cursor:pointer}
+.text-button:hover{color:#243f79;text-decoration:underline}
+.auth-divider{margin:20px 0;color:#9aa8b8}
+.auth-divider:before,.auth-divider:after{background:#e5ebf1}
+.github-button{min-height:46px;border-color:#dce4ec;border-radius:12px;background:#fff;transition:background .2s,border-color .2s}
+.github-button:hover{background:#f6f9fc;border-color:#bdcbd9}
+.auth-panel .notice{margin:12px 0 0;color:#a24d43;line-height:1.5}
+
+.recovery-screen[hidden]{display:none}
+.recovery-screen{min-height:68vh;border:1px solid #e3eaf1;border-radius:28px;background:radial-gradient(ellipse at 12% 12%,#dce8ff 0,transparent 42%),radial-gradient(ellipse at 88% 88%,#d9f2e8 0,transparent 40%),linear-gradient(135deg,#f8fbff,#f4f8fc 58%,#f5fbf8);color:#172436}
+.recovery-glow{border-color:#8ca8d326;box-shadow:0 0 0 42px #8ca8d310,0 0 0 84px #8ca8d308}
+.recovery-card{border:1px solid #ffffffd9;border-radius:26px;background:#ffffffdf;backdrop-filter:blur(18px);box-shadow:0 24px 75px #344c681c}
+.recovery-icon{background:linear-gradient(145deg,#dce7ff,#d8f2e7);color:#31517c;box-shadow:0 8px 22px #6687b51a}
+.recovery-kicker{color:#6179a8}
+.recovery-card h1{color:#1d304b}
+.recovery-intro{color:#64748b}
+.recovery-card label{color:#35465d}
+.recovery-card input{border:1px solid #dce4ed;border-radius:12px;background:#f9fbfd;color:#172436;box-shadow:inset 0 1px 2px #1e293b08}
+.recovery-card input::placeholder{color:#9aa8b8}
+.recovery-card input:focus{outline:0;border-color:#829be8;box-shadow:0 0 0 4px #829be822}
+.password-hint{color:#7b899b}
+.recovery-submit{min-height:50px;border-radius:12px;background:linear-gradient(110deg,#31527f,#5276a8);color:#fff;box-shadow:0 9px 22px #385b8628}
+.recovery-submit:hover{filter:brightness(1.08);box-shadow:0 12px 26px #385b8635}
+.recovery-message{color:#26745c}
+.recovery-back{color:#58729a}
+.recovery-back:hover{color:#284d82}
+.recovery-foot{color:#8190a3}
+@media(max-width:520px){.auth-panel{margin:4vh auto;padding:25px 20px;border-radius:20px}.recovery-screen{min-height:70vh;padding:20px 10px;border-radius:18px}.recovery-card{padding:26px 20px;border-radius:20px}}
