@@ -15,7 +15,7 @@ revoke all privileges on table public.profile_audit_log from anon, authenticated
 grant select (user_id) on public.admin_users to authenticated;
 
 -- Public site needs only the published JSON document.
-grant select (content) on public.profile_versions to anon;
+grant select (content, status) on public.profile_versions to anon;
 
 -- Admin UI reads these columns for version lists, editing and publishing.
 grant select (id, content, status, created_at, updated_at, published_at)
