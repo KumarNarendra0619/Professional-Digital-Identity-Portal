@@ -53,7 +53,7 @@ reset role;
 -- 3) Simulate an authenticated non-admin user. Replace with a real Auth UUID.
 set local role authenticated;
 select set_config('request.jwt.claims',
-  '{"role":"authenticated","sub":"00000000-0000-0000-0000-000000000001"}',true);
+  '{"role":"authenticated","sub":"1d6f5f31-faeb-48fe-bb41-0a10a58a9ae9"}',true);
 do $$
 declare draft_count integer; audit_count integer; membership_count integer;
 begin
