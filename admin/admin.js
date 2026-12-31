@@ -34,7 +34,7 @@
   async function loadLocalProfile(){try{const response=await fetch('../data/profile.json',{cache:'no-store'});if(!response.ok)throw new Error('Could not load data/profile.json');const data=await response.json();fillForm(data);selectedVersion=null;draftState.textContent='WEBSITE PROFILE LOADED';publishButton.disabled=true;validationResult.textContent='Website profile loaded. Save it as a draft before publishing.';message('Current website profile loaded into the form.')}catch(error){message(error.message,true)}}
   async function init(){
     if(!config.url||!config.anonKey||!window.supabase){authMessage.textContent='Supabase is not configured. Set the project URL and publishable/anon key in supabase-config.js.';loginForm.querySelector('button').disabled=true;return}
-    client=window.supabase.createClient(config.url,config.anonKey,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+    client=window.supabase.createClient(config.url,config.anonKey,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});
     loginForm.addEventListener('submit',async event=>{event.preventDefault();authMessage.textContent='Signing in…';const result=await client.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});if(result.error){authMessage.textContent=result.error.message;return}await startSession(result.data.user)});
     $('github-login').addEventListener('click',async()=>{authMessage.textContent='Redirecting to GitHub…';const result=await client.auth.signInWithOAuth({provider:'github',options:{redirectTo:window.location.origin+window.location.pathname}});if(result.error)authMessage.textContent=result.error.message});
     $('forgot-password').addEventListener('click',async()=>{
@@ -60,13 +60,41 @@
       $('new-password').value='';
       window.history.replaceState({},document.title,window.location.pathname);
     });
-    if(new URLSearchParams(window.location.hash.slice(1)).get('type')==='recovery'){
-      loginForm.hidden=true;
-      $('github-login').hidden=true;
-      $('forgot-password').hidden=true;
-      $('recovery-form').hidden=false;
-      authMessage.textContent='Set a new password for your account.';
+    // Explicitly establish the Supabase recovery session before allowing a password update.
+    async function prepareRecoverySession(){
+      const query=new URLSearchParams(window.location.search);
+      const hash=new URLSearchParams(window.location.hash.slice(1));
+      const code=query.get('code');
+      const tokenHash=query.get('token_hash');
+      const accessToken=hash.get('access_token');
+      const refreshToken=hash.get('refresh_token');
+      const isRecovery=query.get('type')==='recovery'||hash.get('type')==='recovery';
+      let result=null;
+      if(code){
+        result=await client.auth.exchangeCodeForSession(code);
+      }else if(tokenHash&&isRecovery){
+        result=await client.auth.verifyOtp({token_hash:tokenHash,type:'recovery'});
+      }else if(accessToken&&refreshToken){
+        result=await client.auth.setSession({access_token:accessToken,refresh_token:refreshToken});
+      }
+      if(result&&result.error){
+        authMessage.textContent='Recovery link could not be verified: '+result.error.message+'. Request a fresh password reset link.';
+        return;
+      }
+      const sessionResult=await client.auth.getSession();
+      if(sessionResult.data.session&&isRecovery||sessionResult.data.session&&code||sessionResult.data.session&&tokenHash){
+        loginForm.hidden=true;
+        $('github-login').hidden=true;
+        $('forgot-password').hidden=true;
+        $('recovery-form').hidden=false;
+        authMessage.textContent='Recovery verified. Enter your new password.';
+        return;
+      }
+      if(isRecovery||code||tokenHash){
+        authMessage.textContent='Recovery session was not established. Request a new reset link and open it in the same browser.';
+      }
     }
+    await prepareRecoverySession();
     $('sign-out').addEventListener('click',async()=>{await client.auth.signOut();user=null;selectedVersion=null;showAuth();authMessage.textContent='Signed out.'});
     $('load-local').addEventListener('click',loadLocalProfile);
     $('new-draft').addEventListener('click',()=>{selectedVersion=null;draftState.textContent='NEW DRAFT';publishButton.disabled=true;validationResult.textContent='Save to create a new private draft.'});
