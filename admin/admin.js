@@ -37,6 +37,36 @@
     client=window.supabase.createClient(config.url,config.anonKey,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
     loginForm.addEventListener('submit',async event=>{event.preventDefault();authMessage.textContent='Signing in…';const result=await client.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});if(result.error){authMessage.textContent=result.error.message;return}await startSession(result.data.user)});
     $('github-login').addEventListener('click',async()=>{authMessage.textContent='Redirecting to GitHub…';const result=await client.auth.signInWithOAuth({provider:'github',options:{redirectTo:window.location.origin+window.location.pathname}});if(result.error)authMessage.textContent=result.error.message});
+    $('forgot-password').addEventListener('click',async()=>{
+      const email=$('email').value.trim();
+      if(!email){authMessage.textContent='Enter your account email address first.';return}
+      authMessage.textContent='Sending password recovery email…';
+      const result=await client.auth.resetPasswordForEmail(email,{redirectTo:window.location.origin+window.location.pathname});
+      authMessage.textContent=result.error?result.error.message:'If this email belongs to an account, a password reset link has been sent. Check your inbox and spam folder.';
+    });
+    $('recovery-form').addEventListener('submit',async event=>{
+      event.preventDefault();
+      const password=$('new-password').value;
+      if(password.length<8){authMessage.textContent='Use at least 8 characters for the new password.';return}
+      authMessage.textContent='Updating password…';
+      const result=await client.auth.updateUser({password});
+      if(result.error){authMessage.textContent=result.error.message;return}
+      $('recovery-form').hidden=true;
+      loginForm.hidden=false;
+      $('github-login').hidden=false;
+      $('forgot-password').hidden=false;
+      authMessage.textContent='Password updated. Sign in using your new password.';
+      $('password').value='';
+      $('new-password').value='';
+      window.history.replaceState({},document.title,window.location.pathname);
+    });
+    if(new URLSearchParams(window.location.hash.slice(1)).get('type')==='recovery'){
+      loginForm.hidden=true;
+      $('github-login').hidden=true;
+      $('forgot-password').hidden=true;
+      $('recovery-form').hidden=false;
+      authMessage.textContent='Set a new password for your account.';
+    }
     $('sign-out').addEventListener('click',async()=>{await client.auth.signOut();user=null;selectedVersion=null;showAuth();authMessage.textContent='Signed out.'});
     $('load-local').addEventListener('click',loadLocalProfile);
     $('new-draft').addEventListener('click',()=>{selectedVersion=null;draftState.textContent='NEW DRAFT';publishButton.disabled=true;validationResult.textContent='Save to create a new private draft.'});
