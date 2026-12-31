@@ -52,3 +52,26 @@
 .recovery-back:hover{color:#284d82}
 .recovery-foot{color:#8190a3}
 @media(max-width:520px){.auth-panel{margin:4vh auto;padding:25px 20px;border-radius:20px}.recovery-screen{min-height:70vh;padding:20px 10px;border-radius:18px}.recovery-card{padding:26px 20px;border-radius:20px}}
+
+/* Friendly animated login companion */
+.login-illustration{position:relative;margin:18px 0 8px;padding:8px 12px 2px;border:1px solid #e6edf5;border-radius:18px;background:linear-gradient(135deg,#f3f7ff,#f2fbf7);overflow:hidden;text-align:center}
+.login-illustration svg{display:block;width:100%;max-width:310px;height:145px;margin:auto;overflow:visible}
+.character-caption{margin:0 0 5px;color:#71819a;font-size:11px;font-weight:650;letter-spacing:.02em;transition:color .25s}
+.mail-float{transform-origin:270px 60px;animation:mail-bob 3s ease-in-out infinite}
+.boy{transform-origin:160px 95px;animation:boy-breathe 3.2s ease-in-out infinite}
+.boy-eyes{transform-origin:160px 70px;transition:transform .25s}
+.boy-hands{opacity:.18;transition:opacity .25s,transform .25s;transform:translateY(8px)}
+.login-sparkles{animation:sparkle 2.6s ease-in-out infinite}
+.login-success{opacity:0;transform:scale(.65);transform-origin:160px 65px;transition:opacity .35s,transform .35s}
+.login-illustration.password-focus .boy-eyes{transform:scaleY(.12) translateY(10px)}
+.login-illustration.password-focus .boy-hands{opacity:1;transform:translateY(-3px)}
+.login-illustration.email-focus .boy-eyes{transform:translateX(4px)}
+.login-illustration.email-focus .mail-float{animation:mail-nudge .65s ease-in-out infinite alternate}
+.login-illustration.login-success-state{background:linear-gradient(135deg,#effaf4,#eef5ff);box-shadow:0 0 0 4px #91c9a322,0 12px 32px #6caa8b20}
+.login-illustration.login-success-state .login-success{opacity:1;transform:scale(1)}
+.login-illustration.login-success-state .character-caption{color:#27815d}
+@keyframes mail-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes mail-nudge{from{transform:translateX(0) rotate(-2deg)}to{transform:translateX(-5px) rotate(2deg)}}
+@keyframes boy-breathe{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+@keyframes sparkle{0%,100%{opacity:.5}50%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.mail-float,.boy,.login-sparkles{animation:none!important}.login-illustration *{transition:none!important}}
