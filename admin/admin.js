@@ -1,7 +1,7 @@
 (function(){
   const config=window.PORTAL_SUPABASE_CONFIG||{};
   const $=id=>document.getElementById(id);
-  const authPanel=$('auth-panel'),workspace=$('workspace'),loginForm=$('login-form'),authMessage=$('auth-message'),workspaceMessage=$('workspace-message'),editor=$('profile-json'),versionList=$('version-list'),auditList=$('audit-list'),saveButton=$('save-draft'),publishButton=$('publish-draft'),validateButton=$('validate-json'),validationResult=$('validation-result'),draftState=$('draft-state');
+  const authPanel=$('auth-panel'),recoveryScreen=$('recovery-screen'),recoveryMessage=$('recovery-message'),workspace=$('workspace'),loginForm=$('login-form'),authMessage=$('auth-message'),workspaceMessage=$('workspace-message'),editor=$('profile-json'),versionList=$('version-list'),auditList=$('audit-list'),saveButton=$('save-draft'),publishButton=$('publish-draft'),validateButton=$('validate-json'),validationResult=$('validation-result'),draftState=$('draft-state');
   const scalarFields=['name','shortTitle','role','institution','summary','about','cvUrl'];
   const listFields=['researchAreas','publications','awards'];
   let client=null,user=null,selectedVersion=null,versions=[],baseContent={};
@@ -14,7 +14,8 @@
   function formatDate(value){return value?new Date(value).toLocaleString():'Date unavailable'}
   function escapeText(value){return String(value||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
   function showWorkspace(){authPanel.hidden=true;workspace.hidden=false;$('session-label').textContent='Signed in as '+user.email}
-  function showAuth(){workspace.hidden=true;authPanel.hidden=false}
+  function showAuth(){workspace.hidden=true;recoveryScreen.hidden=true;authPanel.hidden=false}
+  function showRecovery(){authPanel.hidden=true;workspace.hidden=true;recoveryScreen.hidden=false}
   function setSelection(version){selectedVersion=version;fillForm(version.content);draftState.textContent=version.status.toUpperCase()+' · '+version.id.slice(0,8);publishButton.disabled=version.status!=='draft';validationResult.textContent=''}
   async function loadVersions(){
     const result=await client.from('profile_versions').select('id,status,created_at,updated_at,published_at,content').order('created_at',{ascending:false}).limit(30);
@@ -46,19 +47,18 @@
     });
     $('recovery-form').addEventListener('submit',async event=>{
       event.preventDefault();
-      const password=$('new-password').value;
-      if(password.length<8){authMessage.textContent='Use at least 8 characters for the new password.';return}
-      authMessage.textContent='Updating password…';
+      const password=$('new-password').value,confirmPassword=$('confirm-password').value;
+      if(password.length<8){recoveryMessage.textContent='Use at least 8 characters for the new password.';return}
+      if(password!==confirmPassword){recoveryMessage.textContent='The passwords do not match. Please check both fields.';return}
+      const submit=$('recovery-form').querySelector('button[type="submit"]');
+      submit.disabled=true;recoveryMessage.textContent='Updating your password securely…';
       const result=await client.auth.updateUser({password});
-      if(result.error){authMessage.textContent=result.error.message;return}
-      $('recovery-form').hidden=true;
-      loginForm.hidden=false;
-      $('github-login').hidden=false;
-      $('forgot-password').hidden=false;
-      authMessage.textContent='Password updated. Sign in using your new password.';
-      $('password').value='';
-      $('new-password').value='';
+      if(result.error){recoveryMessage.textContent=result.error.message;submit.disabled=false;return}
+      $('new-password').value='';$('confirm-password').value='';
       window.history.replaceState({},document.title,window.location.pathname);
+      await client.auth.signOut();
+      showAuth();
+      authMessage.textContent='Password updated successfully. Sign in with your new password.';
     });
     // Explicitly establish the Supabase recovery session before allowing a password update.
     async function prepareRecoverySession(){
@@ -83,11 +83,8 @@
       }
       const sessionResult=await client.auth.getSession();
       if(sessionResult.data.session&&isRecovery||sessionResult.data.session&&code||sessionResult.data.session&&tokenHash){
-        loginForm.hidden=true;
-        $('github-login').hidden=true;
-        $('forgot-password').hidden=true;
-        $('recovery-form').hidden=false;
-        authMessage.textContent='Recovery verified. Enter your new password.';
+        showRecovery();
+        recoveryMessage.textContent='Recovery link verified. Choose a new password to continue.';
         return;
       }
       if(isRecovery||code||tokenHash){
