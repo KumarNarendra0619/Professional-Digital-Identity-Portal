@@ -36,6 +36,14 @@
   async function init(){
     if(!config.url||!config.anonKey||!window.supabase){authMessage.textContent='Supabase is not configured. Set the project URL and publishable/anon key in supabase-config.js.';loginForm.querySelector('button').disabled=true;return}
     client=window.supabase.createClient(config.url,config.anonKey,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});
+
+    // Animate the small character as the user moves through the sign-in steps.
+    const guide=$('login-illustration'),caption=$('character-caption');
+    $('email').addEventListener('focus',()=>{guide.classList.remove('password-focus','login-success-state');guide.classList.add('email-focus');caption.textContent='Checking your email address…'});
+    $('email').addEventListener('blur',()=>guide.classList.remove('email-focus'));
+    $('password').addEventListener('focus',()=>{guide.classList.remove('email-focus','login-success-state');guide.classList.add('password-focus');caption.textContent='Eyes covered — your password stays private 🤫'});
+    $('password').addEventListener('blur',()=>guide.classList.remove('password-focus'));
+    loginForm.addEventListener('submit',()=>{guide.classList.remove('email-focus','password-focus');guide.classList.add('login-success-state');caption.textContent='Opening your secure workspace…'});
     loginForm.addEventListener('submit',async event=>{event.preventDefault();authMessage.textContent='Signing in…';const result=await client.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});if(result.error){authMessage.textContent=result.error.message;return}await startSession(result.data.user)});
     $('github-login').addEventListener('click',async()=>{authMessage.textContent='Redirecting to GitHub…';const result=await client.auth.signInWithOAuth({provider:'github',options:{redirectTo:window.location.origin+window.location.pathname}});if(result.error)authMessage.textContent=result.error.message});
     $('forgot-password').addEventListener('click',async()=>{
