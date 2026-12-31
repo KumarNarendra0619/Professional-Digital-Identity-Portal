@@ -39,11 +39,11 @@
 
     // Animate the small character as the user moves through the sign-in steps.
     const guide=$('login-illustration'),caption=$('character-caption');
-    $('email').addEventListener('focus',()=>{guide.classList.remove('password-focus','login-success-state');guide.classList.add('email-focus');caption.textContent='Checking your email address…'});
+    $('email').addEventListener('focus',()=>{guide.classList.remove('password-focus','login-success-state');guide.classList.add('email-focus','lamp-on');caption.textContent='A warm light is guiding your sign-in…'});
     $('email').addEventListener('blur',()=>guide.classList.remove('email-focus'));
-    $('password').addEventListener('focus',()=>{guide.classList.remove('email-focus','login-success-state');guide.classList.add('password-focus');caption.textContent='Eyes covered — your password stays private 🤫'});
+    $('password').addEventListener('focus',()=>{guide.classList.remove('email-focus','login-success-state');guide.classList.add('password-focus','lamp-on');caption.textContent='Private mode on — your password stays hidden.'});
     $('password').addEventListener('blur',()=>guide.classList.remove('password-focus'));
-    loginForm.addEventListener('submit',()=>{guide.classList.remove('email-focus','password-focus');guide.classList.add('login-success-state');caption.textContent='Opening your secure workspace…'});
+    loginForm.addEventListener('submit',()=>{guide.classList.remove('email-focus','password-focus');guide.classList.add('lamp-on','login-success-state');caption.textContent='Lighting the way to your secure workspace…'});
     loginForm.addEventListener('submit',async event=>{event.preventDefault();authMessage.textContent='Signing in…';const result=await client.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});if(result.error){authMessage.textContent=result.error.message;return}await startSession(result.data.user)});
     $('github-login').addEventListener('click',async()=>{authMessage.textContent='Redirecting to GitHub…';const result=await client.auth.signInWithOAuth({provider:'github',options:{redirectTo:window.location.origin+window.location.pathname}});if(result.error)authMessage.textContent=result.error.message});
     $('forgot-password').addEventListener('click',async()=>{
